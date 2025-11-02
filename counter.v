@@ -2,28 +2,28 @@ module counter (
     input clk,reset,up_down,
     output reg[6:0]out
 );
-    reg[25:0]counter;
-    reg clk_div;
-    reg[3:0]count;
-    always @(posedge clk or negedge reset) begin
-        if(~reset)begin
-            counter<=0;
-            count<=0;
-            clk_div<=0;
-        end
-        else begin
-            if(counter==26'd250000)begin
-               counter<=0;
-               clk_div<=~clk_div;
-            end 
-            else 
-            counter<=counter+1;
-             if(up_down==1)
-                count<=count+1;
-                else 
-                count<=count-1; 
-        end
+ reg[25:0]counter;
+ reg clk_div;
+ reg count;
+ always @(posedge clk or negedge reset) begin
+    if(!reset)begin
+        count<=0;
+        clk_div<=0;
+        counter<=0;
     end
+    else begin
+        if(counter==26'd25_000_000)begin
+            counter<=0;
+            clk_div<=~clk_div;
+        end 
+        else
+            counter<=counter+1;
+        if(up_down==1)
+            count<=count+1;
+        else
+            count<=count-1;        
+    end
+ end
     always @(*) begin
         case(count)
       4'h0: out = 7'b1000000; 
